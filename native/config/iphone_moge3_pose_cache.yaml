@@ -1,0 +1,5 @@
+inherit_from: config/iphone_moge3_all_frames_dynamic.yaml
+
+# Optional diagnostic export. The online path and default configs are unchanged.
+Mapping:
+  export_inputs: true

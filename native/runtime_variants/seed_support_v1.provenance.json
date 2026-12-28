@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "variant": "seed_support_v1",
+  "python_source_variant": "native_seed_support_v11",
+  "inherits_python_source_variant": "native_throughput_v10",
+  "kind": "direct opt-in edits of guarded fork sources (no AST-derived variant file)",
+  "sources": {
+    "native/estimator/estimator.py": {
+      "before_sha256": "b644a04f76f34d4d76c43fd5859d6bbc9fd7813bbb56ebc83d75eba22ee9ffb5",
+      "after_sha256": "a23e74dfd2fa8e294e9327471af4a3ccd87b861962134fd2e0dbb422d9088a00",
+      "section": "local_sources",
+      "pin_only": false
+    },
+    "native/estimator/gs_backend.py": {
+      "before_sha256": "c1e5073666de2acecff8819c52b00bbe59ace3af951e258afe8a4d7956b75ab9",
+      "after_sha256": "ac54ef6afddd5a6573e25218d1f989e5b60782342aace169deec17342fc204a8",
+      "section": "local_sources",
+      "pin_only": false
+    }
+  },
+  "manifest_update": "pinned in the native manifest of sha256 682b5abcd140bac94759af5da6f81da48722aca1758a5c6d0399402f94663d68",
+  "native_binaries_rebuilt": false,
+  "release_note": "Record of the sources as they were qualified. The released files of this fork differ from them in comments and documents only, so a sha256 listed here can differ from the released file of the same path."
+}

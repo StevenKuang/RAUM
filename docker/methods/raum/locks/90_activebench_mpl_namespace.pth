@@ -1,0 +1,1 @@
+import sys, os, importlib.machinery, importlib.util; p = os.path.join(sys._getframe(1).f_locals['sitedir'], 'mpl_toolkits'); s = importlib.machinery.ModuleSpec('mpl_toolkits', loader=None, is_package=True); s.submodule_search_locations = [p]; sys.modules.setdefault('mpl_toolkits', importlib.util.module_from_spec(s))

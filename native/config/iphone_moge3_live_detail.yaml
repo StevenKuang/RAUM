@@ -1,0 +1,6 @@
+# Full synchronous mapping, with depth-supported post-scan detail refinement.
+# Pass --final-iterations 5000; live.py's CLI budget overrides the preset.
+inherit_from: config/iphone_moge3_detail.yaml
+LivePreview:
+  enabled: true
+  map_hz: 2

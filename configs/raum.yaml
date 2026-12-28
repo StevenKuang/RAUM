@@ -1,0 +1,292 @@
+# RAUM paper settings. Copy this file to configs/my-run.yaml for local edits.
+# The scene launcher sets the episode and simulator paths for the selected scene.
+schema: raum_launch_v1
+episode: ${ACTIVEBENCH_ROOT}/configs/activebench/apartment_1_d0_anchored.yaml
+runtime:
+  transport: ros2_v1
+  habitat_python: /opt/venvs/habitat-ros312/bin/python
+  method_python: /opt/venvs/active-recon-ros312/bin/python
+  output_root: /out/raum_runs
+method_options:
+  # Each pending/ready registry has a bounded 8 GiB accounting capacity (pins held for
+  # planning count against it; 512 MiB starved goal-first map sync).
+  snapshot_handoff_max_bytes: 8589934592
+  initial_calibration:
+    synthesis: causal_delayed_centered_v2
+    imu_is_si_seconds: true
+    sensor_frame: camera_opencv
+    T_camera_body:
+    - - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 0.0
+      - 1.0
+    gravity_world_m_s2:
+    - 0.0
+    - -9.81
+    - 0.0
+    time_unit: seconds
+    gyro_unit: rad/s
+    accel_unit: m/s^2
+    seed: 0
+    config:
+      frequency: 100.0
+      accelerometer_noise_density: 0.002
+      gyroscope_noise_density: 0.0002
+      accelerometer_random_walk: 0.0004
+      gyroscope_random_walk: 1.0e-05
+      synthesis: causal_delayed_centered_v2
+    derivative: fixed_grid_delayed_central_second_difference_and_transported_rotation_log
+    startup: initial row zero kinematic gyro/acceleration, released at h; pose(h)==pose(0)
+      required
+    phase: measurement at grid center; delivered only when next executed grid pose
+      exists
+    noise_timing: fixed grid h for white noise and bias walk; persistent per-row RNG
+    sampling: strict uniform source/measurement grid; no off-grid endpoints or terminal
+      flush
+    delivery_latency_s: 0.01
+    sample_latency_s: 0.01
+    frequency_hz: 100.0
+    initial_rest_required_s: 0.02
+    availability_rule: (round(time_s*frequency_hz)+1)/frequency_hz
+    intrinsics_px:
+    - 415.69219381653056
+    - 415.69219381653056
+    - 319.5
+    - 239.5
+  camera_intrinsics:
+    width: 640
+    height: 480
+    fx: 415.69219381653056
+    fy: 415.69219381653056
+    cx: 319.5
+    cy: 239.5
+  native_worker_path: src/raum/native/abi312_multiarch_v1/native_terminal_worker.py
+  native_python_exe: /opt/venvs/active-recon-ros312/bin/python
+  config_path: configs/raum_native.yaml
+  repo_root: third_party/r3con
+  device: cuda
+  seed: 0
+  buffer: 512
+  timeout_s: 120.0
+  init_timeout_s: 120.0
+  max_duration_s: 300
+  max_pending_messages: 256
+  max_pending_bytes: 8388608
+  max_rgb_queue: 1200
+  rgb_timing_policy: actual_exposure_bracketed_v1
+  rgb_queue_policy: latest_after_metric_init_v1
+  rgb_bridge_enabled: true
+  gaussian_surface: true
+  depth_validity_policy: native_solver_bounds_unknown
+  # Native->planner handoff in RAM (/dev/shm): write-once raw arrays read without hashing;
+  # manifests, components and the final surface are archived once after the run
+  # (no measured change of the estimate). Revision/source/geometry checks remain;
+  # content_once / full keep the hashed on-disk snapshots.
+  content_audit_policy: shared_memory_v1
+  # Online files remain visible through page cache; launcher checkpoints after reap.
+  persistence_policy: end_of_run
+  max_rgb_inventory: 3000
+  bootstrap_only: false
+  # 1.0/0.4 m vertical strokes returning to the start height; when the collision preflight
+  # refuses a profile before it starts (low headroom: a start on a table, a low ceiling), the
+  # next smaller return-to-start cycle.
+  bootstrap_policy: vertical_cycle_100_040_4s_cw_v1
+  takeoff_fallback: [vertical_cycle_070_030_000_4s_cw_v1, vertical_cycle_040_020_000_4s_cw_v1]
+  # A takeoff stroke that the platform rejects whole before it starts (a start under a low ceiling) steps to the
+  # next takeoff_fallback profile; the reason of the rejection is never read. Also the code default; terminal_v0
+  # ends the run instead.
+  takeoff_start_rejection: ladder_v1
+  # Initialization robustness (policy/joint.py), on by
+  # default (goal_action_split_v1 only; older variants do not take these keys). Journal:
+  # init_watchdog_configured, state_plausibility_violation, estimate_unusable, takeoff_retry_issued.
+  # Published metric states must stay within state_max_excursion_m of the first accepted state (the
+  # planning volume diagonal; 20 m killed a correct interior_0044 flight) and below state_max_speed_m_s; state_implausible_streak consecutive
+  # violations (planner prior refusals count) declare the estimate unusable (0 = off). After the takeoff
+  # completed, up to init_retry_strokes extra vertical_cycle_040_020_000_4s_cw_v1 strokes while the
+  # native initializer reports rejected/re-armed (0 = off); the same count is declared to the platform
+  # as the counted takeoff_retry_v1 allowance.
+  state_max_excursion_m: 60.0
+  state_max_speed_m_s: 3.0
+  state_implausible_streak: 5
+  init_retry_strokes: 2
+  # Commanded-vs-estimated displacement consistency check (displacement_check_v1, policy/joint.py): after each
+  # route command the estimated displacement must match the commanded one within max(0.25 m, adaptive) + 15 %;
+  # a flag holds routes (hover) for 2 s; unusable_streak 0 = never terminal. Offline validation over ten flights:
+  # normal commands 0.01-0.03 m median mismatch, both late pose events of that set flagged at onset.
+  # Journal: displacement_consistency, displacement_hold. Disabled here: the flights with continuous motion
+  # ran without it.
+  displacement_check: {enabled: false}
+  # bootstrap_release (default takeoff_complete_v1): when metric states are released for planning. metric_accepted_v1
+  # releases at the native initializer's acceptance while the takeoff still runs and lets the first route cut the
+  # takeoff's remainder (not the default).
+  room_runtime_policy: causal_room_runtime_v1
+  max_execution_prefix_s: 1.5
+  planner_timing_policy: roi_timing_graph_keys_v1
+  occupancy_resolution_m: 0.2
+  # Planning occupancy derived from the one Gaussian map (opaque Gaussians occupied, keyframe
+  # rays free), not a second depth-replay grid: coverage +2.1/+5.4/+2.1 pp on interior_0044/
+  # mp3d/interior_0007 D1, one seed.
+  occupancy_source: gaussian_v1
+  # Planner-only transient start prior and recent-depth obstacle constraints.
+  local_obstacle_safety: true
+  # Request-only current cell permission; surrounding occupancy remains intact.
+  current_start_prior: true
+  # Enabled explicitly by --rviz; capture costs remain inside decision timing.
+  observer_map_export: false
+  # Slow goal production decoupled from action requests.
+  native_pose_publication_policy: frontend_pose_commit_v1
+  goal_action_policy: goal_action_split_v1
+  goal_production_policy: ready_state_v1
+  goal_map_policy: historical_score_v1
+  # No upper bound on estimated-pose age (anchors stay stationary); must match the
+  # episode's realtime.pose_source_age_policy. Baselines already run unbounded.
+  pose_source_age_policy: no_upper_bound_v1
+  # Static-scene coverage settings (pose age up to 8 s:
+  # apartment d0 observed 0.562 vs ~0.50, mp3d d0 0.345 vs 0.252, 2 runs each).
+  # Route prefix executed per decision; the launcher keeps it 0.5 s inside the
+  # episode's action TTL (campaigns give RAUM the baselines' episode-length TTL).
+  # TTL-8 runs: apartment d0 observed 0.539-0.657 (5 runs), mp3d d0 0.387/0.489.
+  action_execution_prefix_s: 6.0
+  # Try ranked goals until three admit a feasible route.
+  admission_candidates: 12
+  # Goal proposals are re-admitted against a fresh pose; late catalogs need > 2 s.
+  goal_job_deadline_s: 8.0
+  # Local depth may be up to 8 s old. Static scenes only: re-evaluate before
+  # relying on it with moving obstacles.
+  local_observation_max_age_s: 8.0
+  # Without an admissible goal, turn in place toward a level view.
+  idle_policy: level_turn_v2
+  # One planning map, built in the goal process: it builds the newest publication, then that
+  # map's goal catalogs, then the next build; the host builds its admission cache only for the
+  # revisions the goal process committed, so goals and admission read the same map revision
+  # (measured: coverage +1.9/+7.0/+0.2 pp over the 25%-duty
+  # two-map control on interior_0044/mp3d/interior_0007 D1, goal map 9-13 s old instead of
+  # 30-43 s; one run per scene). The planning options below are those under which it was measured.
+  goal_process: true
+  goal_map_sync: goal_first_v1
+  host_planning_cache: admission_only_v1
+  # Admission in the goal process too (stage C): the host forwards each decision request and
+  # builds no planning map; pending decisions take priority over the child's map build, catalogs
+  # and offer loads (phase 1.1). Minute-5 perception lag 3.9/1.3/1.5/2.3 s vs 12.7/4.2/2.6/3.5 s
+  # (apartment_1/interior_0044/interior_0007/mp3d D1), decision timeouts 2-4% on the interiors.
+  # Coverage not yet replicated: phase 1 -2.5 pp over three runs (timeouts), phase 1.1 one run per
+  # scene.
+  admission_owner: planner_process_v1
+  goal_candidates: global
+  # Explore set: R3CON's explore term also counts occupied
+  # voxels no executed frame has observed from within 6 m (the coverage metric's range rule), and the room ceiling
+  # is the 90th percentile of occupied cells above the camera instead of the median (furniture tops capped goal
+  # heights at camera + 1 m). mp3d D0 three runs 72.6-74.5 % v2 against 56.5 / 72.2 (default), apartment_1 /
+  # interior_0007 / interior_0044 within their spreads, pose and map equal or better.
+  explore_voxels: metric_observed_v1
+  ceiling_estimate: p90_v1
+  global_room_focus: legacy5_v1
+  goal_admission_policy: first_feasible_v1
+  # Route headings: camera yaw along the route from the view gain + look-ahead,
+  # one compiled Dijkstra per admission, goal catalogs ranked by goal + path gain (interior_0044 D1,
+  # three runs each: coverage v2 26.5 vs 19.0%, view within 45 deg of travel 91 vs 32%).
+  route_heading: gain_lookahead_v1
+  path_search: compiled_dijkstra_v1
+  catalog_ranking: joint_path_v1
+  goal_refusal_memory: none
+  goal_score_lifetime_s: 8.0
+  goal_min_interval_s: 3.0
+  start_allowance_policy: current_cell_v1
+  attitude_guard: pitch_range_v2
+  planning_volume_m: [[-20.1, -20.1, -4.1], [19.9, 19.9, 3.9]]
+  # Continuous motion with a 6 s horizon and
+  # 2.5 s handover, view-forward heading, whole turns, 0.5 m/s^2; local safety on the executed prefix; re-plan to
+  # the same or a nearby goal before dropping a refused commitment; a started non-plan motion command invalidates
+  # the stored timed plan (takeover_motion_policy); host composite store in RAM, archived at close.
+  commitment_policy: replan_v1
+  continuous_motion: true
+  motion_horizon_s: 6.0
+  handover_horizon_s: 2.5
+  forward_heading: view_v1
+  turn_policy: whole_turn_v1
+  motion_accel: 0.5
+  local_safety_scope: executed_prefix
+  takeover_motion_policy: invalidate_nonplan_v1
+  composite_store_policy: shared_memory_v1
+  observer_debug_recording: false
+  # Method-side rotation-rate cap (RAUM rotates at most 30 deg/s): planner yaw/pitch timing
+  # min(embodiment, cap) and every issued camera-frame leg timed to at most the cap (policy/rotation_cap.py).
+  rotation_rate_cap_deg_s: 30
+  # On top of the continuous-motion options above:
+  #  - evidence grid admission (body_sweep_v1) fed by the reactive MoGe stream;
+  #  - column_stack_v2 rooms (majority column rule) with the need_v1 room scheduler;
+  #  - goal_refusal_memory none (above; no memory of platform refusals), plan_terminal_policy own_progress_v1,
+  #    route_start cell_centre_v1, and the seed gate of configs/raum_native.yaml;
+  #  - goal_set_aside own_end_v1;
+  #  - commitment_release single_clock_v1 and plan_overdue_end own_v1.
+  room_segmentation: column_stack_v2
+  room_scheduler: need_v1
+  room_done_multiplier: 0.2
+  commitment_switch: arrival_v1
+  local_safety_source: body_sweep_v1
+  admission_escape: leave_v1
+  route_rules: check_v2
+  low_view_height_m: 0.65
+  execution_monitor: evidence_grid_v1
+  fast_free_backoff_m: 0.3
+  reactive_stream: {max_rate_hz: 5, num_tokens: 1200, a1_s: 0.5}
+  plan_terminal_policy: own_progress_v1
+  route_start: cell_centre_v1
+  goal_set_aside: own_end_v1
+  proposal_fill: any_v1
+  commitment_release: single_clock_v1
+  commitment_hold: feasible_first_same_room_v1
+  plan_overdue_end: own_v1
+  unstarted_plan_end: own_v1
+  turn_hold: own_motion_v2
+  idle_turn_capture: last
+environment:
+  ACTIVEBENCH_OWNER_GC_POLICY: freeze_no_full_v1
+  ACTIVEBENCH_GS_EXPORT_TIMING: '0'
+  ACTIVEBENCH_HOST_PUBLICATION_TIMING: '0'
+  RAUM_NATIVE_CACHE_MODULE: /opt/raum-native/cache/build/raum_backends_native_profile.cpython-312-x86_64-linux-gnu.so
+  RAUM_NATIVE_EXPOSURE_IMU_MODULE: /opt/raum-native/imu/build/imu_integrator_cpp.cpython-312-x86_64-linux-gnu.so
+  RAUM_NATIVE_CACHE_VARIANT: assembly
+  RAUM_NATIVE_CACHE_WORKER_MODE: native
+  RAUM_NATIVE_CACHE_MODE: plain
+  RAUM_NATIVE_INITIALIZATION_LINEARIZATION_POLICY: initializer_log_scale_consistent_v1
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  # The Gaussian surface is authenticated by its first reader (the planner process) instead of on
+  # the SLAM thread at every publication (measured: minute-5 tracked frames
+  # 1.38-1.50/s vs 1.17-1.18, lag 1.2-1.5 vs 1.7-1.9 s; planner-process stores lazy too).
+  RAUM_DEFER_SURFACE: '1'
+  # Planning map: renderability over the newest frame per viewpoint (m, deg);
+  # occupancy replays all frames but reuses the unchanged-prefix log-odds state.
+  RAUM_MAP_VIEW_DEDUP: '0.15,15'
+  RAUM_MAP_INCREMENTAL: '1'
+  # Renderability merges only new views into an append-only surface (fixed-cost rebuilds).
+  # 2 = moved-prefix-aware: prefix Gaussians moved by BA are reset and re-observed through backfill
+  # views instead of a full rebuild (measured: 19 views per build instead
+  # of ~250, cycle p90 5.5-6.1 s, pose guards G1/G2 met, coverage v2 29.9%).
+  RAUM_MAP_RENDER_INCREMENTAL: '2'
+viewer:
+  estimated_map: true
+  # Optional for a local RViz session only. The container runs headless.
+  mesh: ${RAUM_VIEWER_MESH}
+  intrinsics:
+  - 640
+  - 480
+  - 415.69219381653056
+  - 415.69219381653056
+  - 319.5
+  - 239.5

@@ -1,0 +1,8 @@
+# Validated phone live configuration: process every received frame and retain
+# the full frontend update schedule. Only viewer snapshots are throttled.
+inherit_from: config/iphone_live_preview.yaml
+Tracking:
+  frontend:
+    first_pure_tracking_after_imu: false
+LivePreview:
+  defer_mapping_until_imu: true

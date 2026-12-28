@@ -1,0 +1,4 @@
+inherit_from: config/iphone_dynamic.yaml
+Training:
+  parallel: true
+  queue_size: 1

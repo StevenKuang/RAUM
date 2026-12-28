@@ -1,0 +1,70 @@
+# Native configuration of configs/raum.yaml (method_options.config_path). It inherits the fork's
+# online configuration and sets what RAUM's flights need on top; among them
+# Tracking.frontend.seed_concentration_gate v1: the cross-view keyframe depth seed is rejected when its overlap
+# ratios are not concentrated about their median (c < 0.7) or its scale is more than 6x from the median accepted
+# scale of the gauge generation; a new keyframe the seed does not align starts from its MoGe prior x that
+# reference scale.
+inherit_from: config/iphone_omnidata_paper_online.yaml
+mono_model: moge2
+Tracking:
+  post_metric_backend_policy: completed_full_v1
+  post_metric_imu_factor_multiplier: 100
+  post_metric_mono_refinement_policy: completed_no_jdsa_v1
+  frontend:
+    seed_concentration_gate: v1
+    imu_late_init_from: 25
+    imu_init_after_s: 18.0
+    imu_init_window_start_kf: 14
+    init_gate:
+      enabled: true
+      enforce: true
+      max_stage_log_ratio: 0.0953
+      max_window_residual: 0.03
+      max_window_residual_pre: null
+      max_chi2_ratio: 1.0
+      max_gravity_deg: 5.0
+      max_speed_m_s: 3.0
+      retry_min_s: 4.0
+      max_attempts: 3
+      deadline_s: null
+      window_select:
+        outlier_factor: 3.0
+        max_drop_kf: 8
+        min_window_kf: 16
+    warmup:
+      prior_init: true
+      mono_from_iter: 0
+      normalize: keep
+      check: null
+    prior_state_policy: source_owned_v1
+    frontend_window: 12
+  backend:
+    stored_flow_resolve:
+      steps: 2
+      trigger: lc_queue
+      min_interval_s: 20
+  motion_filter:
+    post_metric_temporal_policy: post_metric_completed_1s_v1
+    preserve_temporal_coverage: false
+    rgb_bridge_interval_s: 1.0
+    rgb_bridge_max_rotation_deg: 25
+    rgb_bridge_stationary_hop: false
+    rgb_bridge_input_hole_hop: true
+Dynamics:
+  diagnostics: true
+  update_policy: last_iteration
+Mapping:
+  shared_surface: true
+  async_surface: true
+  local_updates: true
+  surface_supervision_policy: unseeded_window_v1
+  online_iterations: 2
+  max_views: 4
+  surface_depth_source: moge_median_v1
+  surface_moge_window: 1
+  surface_moge_agreement: 0.1
+  surface_moge_support: 20.0
+Training:
+  gaussian_th: 0.005
+Publication:
+  per_batch: last_selected_v1

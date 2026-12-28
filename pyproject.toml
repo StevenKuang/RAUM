@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "raum"
+version = "0.0.0a0"
+description = "RAUM (RGB-IMU Active UAV Mapping): the reference method of the ActiveBench paper"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = {text = "MIT"}
+# ActiveBench is not on a package index: install it from its checkout first (README.md). The native stack
+# (PyTorch, TensorRT, the compiled extensions of the forks) is not installed by pip; see docs/INSTALL.md and
+# docker/methods/raum/.
+dependencies = [
+  "numpy>=1.23",
+  "PyYAML>=6.0",
+  "activebench==0.0.0a0"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+imu = ["scipy>=1.9"]
+viewer = ["Pillow>=9.0"]
+
+[project.scripts]
+raum = "raum.launch:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+# activebenchcontrib is a namespace package (no __init__.py): RAUM's registration with ActiveBench.
+include = ["raum", "raum.*", "activebenchcontrib", "activebenchcontrib.*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"raum.native.abi312_v1" = ["*.json"]
+"raum.native.abi312_multiarch_v1" = ["*.json"]
+"raum.ports" = ["*.json", "*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "raum/droid.pth",
+    "kind": "weights",
+    "sha256": "46476ef64cde45a97504910d6f3de2eef7b398ec1c6e4e668815c29076024526",
+    "bytes": 16061701,
+    "target": "pretrained_models/droid.pth",
+    "public_url": "https://github.com/cvg/VIGS-SLAM/raw/22ffe24c6df81d0bf63bd20057565c00c51d2996/pretrained_models/droid.pth",
+    "license": "DROID-SLAM network weights (native/licenses/DROID-SLAM-LICENSE)",
+    "consumer": "native/native_worker.py and native/streaming/prewarm.py load pretrained_models/droid.pth. The public file matches the recorded SHA-256."
+  },
+  {
+    "id": "raum/droidnet_fnet.onnx",
+    "kind": "engine_build_input",
+    "sha256": "718acb9c14c33bdb5fd7b19ce7bdaf52e9990bf1d8c7d038b1a383eefcf4bf88",
+    "bytes": 2886923,
+    "target": "onnx/droidnet_fnet.onnx",
+    "public_url": "https://huggingface.co/datasets/StevenLKK/activebench-page-assets/resolve/becd966bd3186f59bc782d8a3be5f5d9052f6528/raum/onnx/droidnet_fnet.onnx",
+    "license": "derived from droid.pth",
+    "consumer": "build_trt_engines.py only (input of droidnet_fnet_fp16.engine). Exported on the reference machine (2026-09-24) by the export script of the native estimator development checkout, which is not in this tree (opset 18, input 'input', output 'output')."
+  },
+  {
+    "id": "raum/update_module_partial.onnx",
+    "kind": "engine_build_input",
+    "sha256": "c5c4ef81cacae20628156e9cbea5c2f11cfb3c2722f438c456c6074ea59d87ca",
+    "bytes": 8763852,
+    "target": "onnx/update_module_partial.onnx",
+    "public_url": "https://huggingface.co/datasets/StevenLKK/activebench-page-assets/resolve/becd966bd3186f59bc782d8a3be5f5d9052f6528/raum/onnx/update_module_partial.onnx",
+    "license": "derived from droid.pth",
+    "consumer": "build_trt_engines.py only (input of update_module_partial_fp16.engine). Exported on the reference machine (2026-09-24) by the export script of the native estimator development checkout, which is not in this tree (opset 17, inputs net/inp/corr/flow, outputs net_out/delta/weight)."
+  },
+  {
+    "id": "raum/moge-2-vitl-normal",
+    "kind": "weights",
+    "sha256": "280741fd09bc3f403ccff9967784c2a391b52d2c0742ae3efdb21d9f90cc1a01",
+    "bytes": 1323815904,
+    "target": "hf/hub/models--Ruicheng--moge-2-vitl-normal/blobs/280741fd09bc3f403ccff9967784c2a391b52d2c0742ae3efdb21d9f90cc1a01",
+    "links": {
+      "hf/hub/models--Ruicheng--moge-2-vitl-normal/snapshots/cb0e8bbd6b1e243589717c78e750b1ba4c093acf/model.pt": "../../blobs/280741fd09bc3f403ccff9967784c2a391b52d2c0742ae3efdb21d9f90cc1a01"
+    },
+    "public_url": "https://huggingface.co/Ruicheng/moge-2-vitl-normal/resolve/cb0e8bbd6b1e243589717c78e750b1ba4c093acf/model.pt",
+    "license": "see the Hugging Face model card of Ruicheng/moge-2-vitl-normal",
+    "consumer": "native estimator MoGePrior (native/estimator/mono_priors.py: hf_hub_download('Ruicheng/moge-2-vitl-normal', 'model.pt', revision=cb0e8bbd...), checked against MOGE_SHA256['moge2']). Standard HF hub cache layout under HF_HOME=/data/methods/raum/hf with HF_HUB_OFFLINE=1."
+  },
+  {
+    "id": "raum/dinov2-fit3d",
+    "kind": "weights",
+    "sha256": "09db495b0788df23591de1bc9ccb721b182dfb511136398a2caed3896a39c8e4",
+    "bytes": 88283296,
+    "target": "torch/hub/checkpoints/dinov2_reg_small_finetuned.pth",
+    "public_url": "https://huggingface.co/yuanwenyue/FiT3D/resolve/f52f1f99818cc15718933d3fe6d4bef4d96ada78/dinov2_reg_small_finetuned.pth",
+    "license": "see the FiT3D release (yuanwenyue/FiT3D)",
+    "consumer": "native estimator DynamicUncertainty._load_model (native/estimator/dynamics.py: timm vit_small_patch14_reg4_dinov2 + torch.hub.load_state_dict_from_url, read from TORCH_HOME/hub/checkpoints; Dynamics.enabled via config/iphone_dynamic.yaml). sha256 observed in the workstation cache on 2026-11-07; staging verifies the SHA-256 before use."
+  },
+  {
+    "id": "raum/lpips-alexnet",
+    "kind": "weights",
+    "sha256": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02",
+    "bytes": 244408911,
+    "target": "torch/hub/checkpoints/alexnet-owt-7be5be79.pth",
+    "public_url": "https://download.pytorch.org/models/alexnet-owt-7be5be79.pth",
+    "license": "torchvision pretrained weights (BSD-3-Clause code; ImageNet-trained, ImageNet terms of access apply)",
+    "consumer": "third_party/r3con/mapping/utils.py builds torchmetrics LPIPS(net_type='alex') on CUDA at import (the planner's R3CON mapping); torchvision reads it from TORCH_HOME/hub/checkpoints. The ActiveBench evaluator uses the same checkpoint."
+  },
+  {
+    "id": "raum/tensorrt-engines",
+    "kind": "generated_per_gpu",
+    "sha256": null,
+    "bytes": null,
+    "target": "engines-sm<cc>/{droidnet_fnet_fp16.engine,update_module_partial_fp16.engine,receipt.json}",
+    "public_url": null,
+    "license": "derived from droid.pth",
+    "consumer": "TensorRT engines for the local GPU model and TensorRT version. Built from the two verified ONNX files."
+  }
+]

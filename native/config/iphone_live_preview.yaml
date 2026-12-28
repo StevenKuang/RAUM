@@ -1,0 +1,4 @@
+inherit_from: config/iphone_live_async.yaml
+LivePreview:
+  enabled: true
+  map_hz: 2

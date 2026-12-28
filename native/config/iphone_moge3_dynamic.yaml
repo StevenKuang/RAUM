@@ -1,0 +1,9 @@
+inherit_from: config/iphone_dynamic.yaml
+
+mono_model: moge3
+MoGe:
+  checkpoint: Ruicheng/moge-3-vitl
+  revision: 184008f877d7ad1ad4c2cd2182a9bd1f63d0e5be
+  num_tokens: 1600
+  precision: bf16
+  refine_steps: 3

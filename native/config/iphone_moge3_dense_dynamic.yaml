@@ -1,0 +1,7 @@
+inherit_from: config/iphone_moge3_dynamic.yaml
+
+# Density ablation: seed every valid, dynamically accepted depth pixel.
+# Gaussian growth has no fixed count cap; keep the existing pruning policy.
+Dataset:
+  pcd_downsample: 1
+  pcd_downsample_init: 1

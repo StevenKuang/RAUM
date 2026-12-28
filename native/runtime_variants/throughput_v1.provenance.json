@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "variant": "throughput_v1",
+  "python_source_variant": "native_throughput_v10",
+  "inherits_python_source_variant": "native_init_gate_v9",
+  "kind": "direct opt-in edits of guarded fork sources (no AST-derived variant file); hash-pin updates of the held chain",
+  "sources": {
+    "native/activebench_latest_policy.py": {
+      "before_sha256": "d7c2427e9f169e9b93ba7414a43e4fe5fabc77a1bda75846255b972d6fbd5b9b",
+      "after_sha256": "21924d29eca77491cf3fc1c7cde8b8b3ed61f8ce426a451a2ab155acfa50cf83",
+      "section": "held_sources",
+      "pin_only": false
+    },
+    "native/estimator/depth_video.py": {
+      "before_sha256": "b5109226751f62fd4fd255b8ed0ad2e1a169ee3f2743093739d6a7751fa92d8c",
+      "after_sha256": "b5c206d9e8ac0dda2bab3d3c364f1a64ce16e4dd18950d0a40f57ace6db66659",
+      "section": "local_sources",
+      "pin_only": false
+    },
+    "native/activebench_worker.py": {
+      "before_sha256": "25fcba53e99cc7a76e04bdd35be9e58d28af518945ea97f233cac4cd2510c4e3",
+      "after_sha256": "416fe20818e59ead72fa0190e6be3acb41377df61dead49302e34158b7734fbb",
+      "section": "held_sources",
+      "pin_only": false
+    },
+    "native/activebench_post_metric.py": {
+      "before_sha256": "56c9dbe237b89d02212f418e32e53a9c33cd1bdbab928172dc9cdeab6ba5b42b",
+      "after_sha256": "37144f109e180c354c633d3fa6298a7eaae63ab086952a99adcc29c3fdbbc033",
+      "section": "local_sources",
+      "pin_only": false
+    },
+    "native/activebench_inertial_worker.py": {
+      "before_sha256": "ab9f198faa4568edf16efff90c287702e9cdd6150fcc35c20c16d9228750ecf9",
+      "after_sha256": "60a5184c906ec88c6f1f1b8e35bf8f719233104e3814beb5bb24c3c029d57170",
+      "section": "held_sources",
+      "pin_only": true
+    },
+    "native/activebench_terminal_worker.py": {
+      "before_sha256": "7bfe8f982343e64fda1e3d44eca67db019e7d194442cd3d956635c5624466a19",
+      "after_sha256": "776f3d79d38f6593ed8012ccb3a5cf4f6c3f342632ce4dd4ac48064ec34872bb",
+      "section": "held_sources",
+      "pin_only": true
+    }
+  },
+  "manifest_update": "pinned in the native manifest of sha256 89bc234c3c3faf457da5497743cc3994e4827b201f1fdd6f72e047a0d4fe6eb1",
+  "native_binaries_rebuilt": false,
+  "release_note": "Record of the sources as they were qualified. The released files of this fork differ from them in comments and documents only, so a sha256 listed here can differ from the released file of the same path."
+}

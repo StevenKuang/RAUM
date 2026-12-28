@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "variant": "moge_rescale_v1",
+  "python_source_variant": "native_moge_rescale_v14",
+  "inherits_python_source_variant": "native_newest_seed_v13",
+  "kind": "direct opt-in edits of guarded fork sources (no AST-derived variant file)",
+  "sources": {
+    "native/estimator/depth_video.py": {
+      "before_sha256": "0c5879ac189a5c36b55af5852a1d93a8d608491fc228309cb738e02cd598e134",
+      "after_sha256": "6e51f62a2d8792b80b461b1c13b7237be13b7d7c2815c69d77133c319544d983",
+      "section": "local_sources",
+      "pin_only": false
+    },
+    "native/estimator/estimator.py": {
+      "before_sha256": "c46627308bd873140b1f110f8f1f4e51e9c10623c75d995589609055ae741df1",
+      "after_sha256": "c7065160260de290efdf3f55e4ff125d65c2109ace19ba820241c4e3017faf65",
+      "section": "local_sources",
+      "pin_only": false
+    }
+  },
+  "manifest_update": "pinned in the native manifest of sha256 b52644dc14dfc7d5d533dc035c62963dfe41e8db11748211ffe2654f84f75242",
+  "native_binaries_rebuilt": false,
+  "release_note": "Record of the sources as they were qualified. The released files of this fork differ from them in comments and documents only, so a sha256 listed here can differ from the released file of the same path."
+}

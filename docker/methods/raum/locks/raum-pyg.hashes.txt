@@ -1,0 +1,6 @@
+# torch_scatter 2.1.2 for torch 2.8.0+cu128 from the PyG wheel page (hash computed from the downloaded wheel).
+# reference venv ~/.venvs/active-recon-ros312 (CPython 3.12.3), 163 venv-local distributions, queried 2026-11-07
+# pip install --no-deps --require-hashes --no-index --find-links https://data.pyg.org/whl/torch-2.8.0+cu128.html -r <this file>
+
+torch_scatter==2.1.2+pt28cu128 \
+    --hash=sha256:372005c58c8ab7a96c8e971abe008bfbe5933f5c526d5d3419a48482381d1d47

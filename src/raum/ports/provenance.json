@@ -1,0 +1,280 @@
+{
+  "schema": "raum_port_extraction_v1",
+  "source_head": "ff5a5ff661e897aed11d9e83a6df664dc43c94a7",
+  "scope": "Pure contracts and numeric helpers only; no estimator or platform runtime extracted.",
+  "amendments": [
+    {
+      "date": "2026-10-23",
+      "source": "src/activebench/realtime_protocol.py",
+      "target": "realtime_protocol.py",
+      "scope": "Optional contact margin and collision-radius resolution; identical platform/method validation, with no runtime dependency.",
+      "source_sha256": "c99192d1edd15411965365980af3941f3232e2faff6a94c78c615a4b6367b69c",
+      "target_sha256": "5eabce7e013f89cd7aa4afc9266c7f9e70b96676cc15eda74dd062ce606c22fe"
+    },
+    {
+      "date": "2026-11-09",
+      "source": "src/activebench/realtime_protocol.py",
+      "target": "realtime_protocol.py",
+      "scope": "Optional all-or-none declared motion dynamics group (MOTION_DYNAMICS_MODELS, CORNER_POLICIES, DYNAMICS_FIELDS, DYNAMICS_STRING_FIELDS, NONNEGATIVE_FIELDS; embodiment_limits dynamics=); identical platform/method validation and unchanged error texts, with no runtime dependency.",
+      "source_sha256": "92f8143cfc9548451d965f67597e0f0966b55b8b5e209241240da3b57fecacd8",
+      "target_sha256": "9450e03d80a28849cffdbbd371a941ac60d7e9dada818bbba99f0c775fc8edb4"
+    },
+    {
+      "date": "2026-11-09",
+      "source": "src/activebench/realtime_protocol.py",
+      "target": "realtime_protocol.py",
+      "scope": "MOTION_DYNAMICS_MODELS becomes (\"jerk_limited_bspline_v2\",): the platform executes yaw / pitch on their own axes synchronised at the waypoints and per-leg timing caps on curved pieces; identical platform/method validation, unchanged error texts.",
+      "source_sha256": "5c9b7625400edba90c88d15db2ba3207e21727e46a89ae8f77ab3af0329ca309",
+      "target_sha256": "efdae5b5709f1b52ef4797555b1b612ca44c250acd00d503375fb55a865e0868"
+    },
+    {
+      "date": "2026-11-09",
+      "source": "src/activebench/realtime_protocol.py",
+      "target": "realtime_protocol.py",
+      "scope": "Explicit opt-in jerk_limited_bspline_v3 Q1 handover model accepted alongside v2 on both protocol boundaries; v2 remains the platform and editor default. No native/backend changes.",
+      "source_sha256": "46017dfe9ddc303ba5931871e6aa219af1d650027934700704588c1c85d4bc3a",
+      "target_sha256": "43faa19070093e827d47a4068b6d0a051e2609da06064666ff545a93f2488e1b"
+    },
+    {
+      "date": "2026-11-09",
+      "source": "src/activebench/realtime_protocol.py",
+      "target": "realtime_protocol.py",
+      "scope": "Explicit opt-in jerk_limited_bspline_v4 target pitch saturation and hard bounds accepted alongside preserved v2/v3; no controller implementation copied into method ports.",
+      "source_sha256": "a35aa06eced7044cb8d994e300b16d52352e53e170a5eec8a9fad1e845c09c2b",
+      "target_sha256": "95053b4edc0fd732a7b4ce6e3b8368e004f106e3abfa3f671225e052ed559d2f"
+    },
+    {
+      "date": "2026-11-10",
+      "source": "src/activebench/episode.py",
+      "target": "motion.py",
+      "scope": "AgentMotionModel gains pitch_enforcement (warn_only | saturate_v1) with its validation, identical to the platform definition; the method reads no new field and its planner bounds are unchanged. Clipping commanded pitch targets to the declared range is platform execution (absolute_target_pitch_saturation_v1).",
+      "source_sha256": "aba4a8a243a97c7d9e777f6b54a325f39cfa2e8a5bb88a750eabbf75d5be1539",
+      "target_sha256": "30f5f506f7924656c25300768b615de87a3deeeaf34bfeabbc800048cbd2bdcb"
+    }
+  ],
+  "entries": [
+    {
+      "target": "transforms.py",
+      "source": "src/activebench/common/transforms.py",
+      "source_sha256": "6f97e769982306da97e2eb341d6c62b8fe802a5bdd36c2effe88bfec84243a08",
+      "selected_nodes": [
+        "'Rigid transform helpers.'",
+        "import",
+        "import",
+        "yaw_pitch_to_rotation",
+        "rotation_to_yaw_pitch",
+        "make_transform",
+        "invert_transform"
+      ],
+      "replacements": []
+    },
+    {
+      "target": "camera.py",
+      "source": "src/activebench/common/camera.py",
+      "source_sha256": "8837d390071a400bd7a4e703cbfd371c16c359b9ed55462ed202f02d00b9ca08",
+      "selected_nodes": [
+        "'Camera pose and intrinsics utilities for 5-DoF active reconstruction.'",
+        "import",
+        "import",
+        "import",
+        "import",
+        "CameraIntrinsics",
+        "CameraPose",
+        "CameraPose5D"
+      ],
+      "replacements": []
+    },
+    {
+      "target": "convention.py",
+      "source": "src/activebench/convention.py",
+      "source_sha256": "6fe194eec27ae87250d0c5bec6c0c1bb90a0f351ab1cff11df377ac0f8ef2bf7",
+      "selected_nodes": [
+        "\"Camera convention conversions at method-adapter boundaries.\\n\\nThe benchmark's `CameraPose` renders with the camera looking along -Z of the\\npose frame with +Y image-up (OpenGL style), and `pose.as_matrix()` is the\\ncamera-to-world transform in that convention. Most reconstruction codebases\\n(R3CON, GAVIS/3DGS, COLMAP pipelines) use OpenCV/COLMAP convention instead:\\n+Z forward, +Y image-down. The two differ by a sign flip of the Y and Z\\ncamera axes.\\n\"",
+        "import",
+        "import",
+        "import",
+        "_GL_CV_FLIP",
+        "WORLD_YUP_TO_ZUP",
+        "world_bounds_to_zup",
+        "pose_to_c2w_cv",
+        "c2w_cv_to_pose"
+      ],
+      "replacements": [
+        [
+          "from activebench.common.camera",
+          "from .camera"
+        ],
+        [
+          "from activebench.common.transforms",
+          "from .transforms"
+        ]
+      ]
+    },
+    {
+      "target": "api.py",
+      "source": "src/activebench/api.py",
+      "source_sha256": "34b436c19855b341fce904d923298cfbb550144c7280e07cf2a77a807e9d37bd",
+      "selected_nodes": [
+        "import",
+        "import",
+        "import",
+        "import",
+        "import",
+        "pose_to_list",
+        "pose_from_list",
+        "StreamFrame",
+        "Observation",
+        "ActionKind",
+        "AgentAction",
+        "MethodInfo"
+      ],
+      "replacements": [
+        [
+          "from activebench.common.camera",
+          "from .camera"
+        ],
+        [
+          "from activebench.realtime_takeoff",
+          "from .realtime_takeoff"
+        ]
+      ]
+    },
+    {
+      "target": "motion.py",
+      "source": "src/activebench/episode.py",
+      "source_sha256": "7076c5e81d17e125028cee527717d17f860775be4ef81d06106017d514537c5b",
+      "selected_nodes": [
+        "_wrap_angle",
+        "AgentMotionModel",
+        "interpolate_pose"
+      ],
+      "replacements": []
+    },
+    {
+      "target": "realtime_protocol.py",
+      "source": "src/activebench/realtime_protocol.py",
+      "source_sha256": "a35aa06eced7044cb8d994e300b16d52352e53e170a5eec8a9fad1e845c09c2b",
+      "selected_nodes": [
+        "PROTOCOL",
+        "SCHEMA",
+        "ANCHOR_CONTRACT",
+        "finite_time",
+        "EMBODIMENT_SCHEMA",
+        "EMBODIMENT_FIELDS",
+        "EMBODIMENT_OPTIONAL_FIELDS",
+        "MOTION_DYNAMICS_MODELS",
+        "CORNER_POLICIES",
+        "DYNAMICS_FIELDS",
+        "DYNAMICS_STRING_FIELDS",
+        "NONNEGATIVE_FIELDS",
+        "embodiment_limits",
+        "validate_embodiment",
+        "POSE_SOURCE_AGE_POLICIES",
+        "ANCHOR_MOTION_POLICIES",
+        "immutable_json",
+        "StateRef",
+        "SensorPacket",
+        "ActionEnvelope",
+        "PlanningAnchor",
+        "StatePublication",
+        "validate_feedback"
+      ],
+      "replacements": [
+        [
+          "from activebench.api",
+          "from .api"
+        ]
+      ]
+    },
+    {
+      "target": "realtime_scan.py",
+      "source": "src/activebench/realtime_scan.py",
+      "source_sha256": "dac8ae04478d0da376ffc778b32b8be92aa195b3589b3eeff95dbf566adfa950",
+      "selected_nodes": [
+        "import",
+        "import",
+        "CAPABILITY",
+        "YAW_CONVENTION",
+        "ScanControlReply"
+      ],
+      "replacements": []
+    },
+    {
+      "target": "realtime_takeoff.py",
+      "source": "src/activebench/realtime_takeoff.py",
+      "source_sha256": "4536d6dbff4e36fd4aac4865d253dc5f2689e2ab7b60f7af9f398342074a0576",
+      "selected_nodes": [
+        "import",
+        "import",
+        "import",
+        "CAPABILITY",
+        "YAW_CONVENTION",
+        "PROFILE_IDS",
+        "EXTENDED_PROFILE_ID",
+        "VERTICAL_ONLY_PROFILE_ID",
+        "VERTICAL_X4_PROFILE_ID",
+        "ALL_PROFILE_IDS",
+        "TakeoffControlReply",
+        "TakeoffProfile",
+        "ClockwiseTakeoffProfile",
+        "VerticalCycleProfile",
+        "PROFILES",
+        "ExtendedYawTakeoffProfile",
+        "VerticalOnlyCycleProfile",
+        "VerticalX4CycleProfile",
+        "PROFILES",
+        "get_profile"
+      ],
+      "replacements": []
+    },
+    {
+      "target": "runtime.py",
+      "source": "src/activebench/runtime.py",
+      "source_sha256": "9e54507f628cdc08e98edc05b4fdf01dcf19048dc56a6e9d36506771128d6bd4",
+      "selected_nodes": [
+        "import",
+        "import",
+        "external_repo",
+        "conda_envs_dir",
+        "conda_python"
+      ],
+      "replacements": [
+        [
+          "Path(__file__).resolve().parents[2]",
+          "Path(__file__).resolve().parents[3]"
+        ]
+      ]
+    },
+    {
+      "target": "errors.py",
+      "source": "src/activebench/realtime_rpc.py",
+      "source_sha256": "284971b3a52bd587a0c76fcd52714693d837daffd887c0721bbeec0f97235c41",
+      "selected_nodes": [
+        "UnsupportedCapability"
+      ],
+      "replacements": []
+    },
+    {
+      "target": "feedback.py",
+      "source": "src/activebench/realtime_rpc.py",
+      "source_sha256": "284971b3a52bd587a0c76fcd52714693d837daffd887c0721bbeec0f97235c41",
+      "selected_nodes": [
+        "FEEDBACK_FIELDS",
+        "FEEDBACK_EVENTS",
+        "_finite",
+        "_integer",
+        "_validate_feedback"
+      ],
+      "replacements": [
+        [
+          "from activebench.realtime_protocol",
+          "from .realtime_protocol"
+        ],
+        [
+          "def _validate_feedback(",
+          "def validate_feedback("
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "variant": "module_names_v1",
+  "python_source_variant": "native_module_names_v15",
+  "inherits_python_source_variant": "native_moge_rescale_v14",
+  "kind": "rename of guarded fork sources; no algorithm change",
+  "moves": {
+    "native/activebench_backlog_control.py": "native/native_backlog_diagnostics.py",
+    "native/activebench_cached_worker.py": "native/native_cached_worker.py",
+    "native/activebench_inertial_base.py": "native/native_inertial_base.py",
+    "native/activebench_inertial_worker.py": "native/native_inertial_worker.py",
+    "native/activebench_joint_state.py": "native/native_joint_state.py",
+    "native/activebench_latest_policy.py": "native/native_frame_selection.py",
+    "native/activebench_post_metric.py": "native/native_post_metric.py",
+    "native/activebench_scale_receipt_worker.py": "native/native_scale_receipt_worker.py",
+    "native/activebench_scale_worker.py": "native/native_scale_worker.py",
+    "native/activebench_seed_receipt_worker.py": "native/native_seed_receipt_worker.py",
+    "native/activebench_surface_blocks.py": "native/native_surface_blocks.py",
+    "native/activebench_terminal_lifecycle.py": "native/native_terminal_lifecycle.py",
+    "native/activebench_terminal_worker.py": "native/native_terminal_worker.py",
+    "native/activebench_worker.py": "native/native_worker.py",
+    "src/raum/native/abi312_v1/activebench_terminal_worker.py": "src/raum/native/abi312_v1/native_terminal_worker.py"
+  },
+  "manifest_update": "pinned in the native manifest of sha256 19861cb0bc28a655e6e9d72c3b744d48952ccfdde23a6375de562a166fbd3205",
+  "native_binaries_rebuilt": false,
+  "release_note": "Record of the sources as they were qualified. The released files of this fork differ from them in comments and documents only, so a sha256 listed here can differ from the released file of the same path."
+}

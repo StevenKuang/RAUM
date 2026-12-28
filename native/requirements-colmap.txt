@@ -1,0 +1,4 @@
+# Isolate from the Estimator environment; official Linux CUDA wheel.
+pycolmap-cuda12==4.2.0
+numpy==2.2.6
+Pillow==11.3.0

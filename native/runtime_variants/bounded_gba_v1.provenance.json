@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "variant": "bounded_gba_v1",
+  "python_source_variant": "native_bounded_gba_v8",
+  "inherits_python_source_variant": "native_postmetric_imu_factor_v7",
+  "kind": "direct opt-in edits of guarded fork sources (no AST-derived variant file)",
+  "sources": {
+    "native/estimator/track_backend.py": {
+      "before_sha256": "b3af50b656515524588edc85568b30559ef45f86cacf16913b10ffa59d993120",
+      "after_sha256": "20d120301b0cfc46f760117a4f653ace3f047a7da08faa875cbeb278c4aca92b",
+      "functions": [
+        "TrackBackend.__call__ (radius/nms overrides, last_pass)",
+        "bounded_gba_settings",
+        "pass_config",
+        "PassTrigger",
+        "PassJournal",
+        "pose_change",
+        "windowed_bounds",
+        "WindowedBackend",
+        "stored_edges",
+        "StoredFlowResolver"
+      ]
+    },
+    "native/estimator/factor_graph.py": {
+      "before_sha256": "864c58c116d544227c5bf1b620d9546a05acbe6998abb1a9febd2b77aaa80f1f",
+      "after_sha256": "10f884dcc4ecf17cde6f93701121d3be0a616cdce6e8c83f12cbcf4a17019812",
+      "functions": [
+        "FactorGraph.update_pgba (se3=False passed to cuda_pgba)"
+      ]
+    },
+    "native/estimator/pgo_buffer.py": {
+      "before_sha256": "bad6c8c31565773e041322730e40f708f07ad34570fa07fa9aaabf5bff02bfb2",
+      "after_sha256": "92d5a3a760014fb44f5501c8f946b44227322eee2849ee2be771cdb134766ad8",
+      "functions": [
+        "PGOBuffer.__init__ (Tracking.pgba.se3)",
+        "PGOBuffer._pgba (update_pgba se3=self.se3)"
+      ]
+    },
+    "native/estimator/estimator.py": {
+      "before_sha256": "ef7ec9d7c601389d0632900b860031637bbd63f541bc431fa0cdf0a3e0f60597",
+      "after_sha256": "d8c288eb7de890632450f315bf55d1f83755bedfed547f78d824b28b78005873",
+      "functions": [
+        "Estimator.__init__ (settings, passes, triggers, standalone detector, journal)",
+        "Estimator._periodic_global_ba (lc_queue gate, nms/radius, journal)",
+        "Estimator._note_lc_event",
+        "Estimator._bounded_gba_passes",
+        "Estimator._run_bounded_pass",
+        "Estimator.track (pass call, LC event hooks, PGBA cap/journal)"
+      ]
+    }
+  },
+  "config_keys": {
+    "Tracking.pgba.se3": false,
+    "Tracking.pgba.min_interval_s": null,
+    "Tracking.backend.windowed_gba": null,
+    "Tracking.backend.periodic_global_ba_trigger": "timer",
+    "Tracking.backend.periodic_global_ba_nms": null,
+    "Tracking.backend.periodic_global_ba_radius": null,
+    "Tracking.backend.stored_flow_resolve": null
+  },
+  "defaults_unchanged": "All keys absent from configs/working_native.yaml and the inherited fork configs; bounded_gba_settings returns None and no new code path runs (tests/raum/test_bounded_gba.py).",
+  "stock_native_changed": false,
+  "native_build": "none",
+  "manifest_update": "pinned in the native manifest of sha256 32b0e06ec477554ebc115c21ec595dc377df7ef04bf1e3d76a121e57eb343684",
+  "journal": "<native output>/bounded_gba.jsonl, schema bounded_gba_pass_v1 (kinds WGBA, SFR, GBA, PGBA)",
+  "validation": "CPU contracts (34 cases) and the ABI guard suites only; native replay/smoke not executed at pin time",
+  "license_provenance": "Original fork source and license notices retained; opt-in experimental variant",
+  "release_note": "Record of the sources as they were qualified. The released files of this fork differ from them in comments and documents only, so a sha256 listed here can differ from the released file of the same path."
+}

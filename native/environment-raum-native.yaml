@@ -1,0 +1,36 @@
+name: raum-native
+channels:
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - cuda-toolkit=12.8
+  - cmake
+  - ninja
+  - gxx_linux-64=13
+  - eigen=3.4
+  - pip:
+      - torch==2.8.0
+      - torchvision==0.23.0
+      - numpy==1.26.4
+      - scipy==1.15.3
+      - timm==1.0.19
+      - opencv-python==4.11.0.86
+      - open3d==0.19.0
+      - pytorch-lightning==2.5.3
+      - pybind11
+      - plyfile
+      - munch
+      - evo
+      - sophuspy
+      - rerun-sdk
+      - imgviz
+      - glfw
+      - PyOpenGL
+      - PyGLM
+      - einops
+      - lpips
+      - rich
+      - pyyaml
+      - pytest

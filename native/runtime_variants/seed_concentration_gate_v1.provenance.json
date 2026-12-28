@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "variant": "seed_concentration_gate_v1",
+  "python_source_variant": "native_seed_concentration_gate_v17",
+  "inherits_python_source_variant": "native_surface_depth_v16",
+  "kind": "direct opt-in edit of a guarded fork source (no AST-derived variant file)",
+  "sources": {
+    "native/estimator/track_frontend.py": {
+      "before_sha256": "844b74540e2c13cf442268373facf6a75fb28db44e7d5024f74d3c56de924375",
+      "after_sha256": "df8dd321df9ca9cb8d9090504d7e1766cf3747489bed6942d9f526d2eef890ce",
+      "section": "local_sources",
+      "pin_only": false
+    }
+  },
+  "manifest_update": "pinned in the native manifest of sha256 63bad7607539f46336f7e37ae7248f3b5ced85a986b0699ff07a329b4ce74396",
+  "native_binaries_rebuilt": false,
+  "release_note": "Record of the sources as they were qualified. The released files of this fork differ from them in comments and documents only, so a sha256 listed here can differ from the released file of the same path."
+}

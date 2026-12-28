@@ -1,0 +1,8 @@
+inherit_from: config/iphone_moge3_dense_dynamic.yaml
+
+# Longer original Estimator schedule, with snapshots to observe convergence within
+# one run. The position-LR decay horizon also increases with this budget.
+opt_params:
+  position_lr_max_steps: 26000
+Mapping:
+  refinement_checkpoints: [5000, 10000, 26000]

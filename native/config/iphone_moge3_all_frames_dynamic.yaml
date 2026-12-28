@@ -1,0 +1,11 @@
+inherit_from: config/iphone_moge3_dynamic.yaml
+
+# Keep the SLAM keyframe graph; register and use every processed RGB frame in
+# post-scan GS refinement, adding depth points only where alpha is below 0.5.
+Mapping:
+  final_frames: all
+  seed_uncovered: true
+  uncovered_alpha: 0.5
+
+opt_params:
+  position_lr_max_steps: 5000

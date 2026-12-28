@@ -1,0 +1,11 @@
+# Optional post-scan path described in the paper supplement: vision-only final BA.
+# 26000 is the released upstream refinement budget, separate from online metrics.
+inherit_from: config/iphone_omnidata_paper_online.yaml
+Tracking:
+  backend:
+    final_ba: true
+    final_ba_inertial: false
+Mapping:
+  final_refinement: true
+opt_params:
+  position_lr_max_steps: 26000

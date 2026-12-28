@@ -1,0 +1,11 @@
+# Distributions the reference venv built locally from these exact PyPI sdists; the image builds them the same
+# way, from the sdist, without build isolation (build tools come from the bootstrap/PyPI locks).
+# reference venv ~/.venvs/active-recon-ros312 (CPython 3.12.3), 163 venv-local distributions, queried 2026-11-07
+# pip install --no-deps --require-hashes --no-build-isolation --no-binary :all: --index-url https://pypi.org/simple -r <this file>
+
+antlr4-python3-runtime==4.9.3 \
+    --hash=sha256:f224469b4168294902bb1efa80a8bf7855f24c99aef99cbefc1bcd3cce77881b
+sophuspy==1.2.0 \
+    --hash=sha256:a88d106589fa3d89777226f1df4f419a7aaafa441fc2070092726aa4573eed9f
+tensorrt_cu12==10.13.3.9 \
+    --hash=sha256:b507abc536ceeaac3b2e6527bd65100bef19000d204e7072db6fe85f9f859a84

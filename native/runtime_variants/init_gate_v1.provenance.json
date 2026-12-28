@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "variant": "init_gate_v1",
+  "python_source_variant": "native_init_gate_v9",
+  "inherits_python_source_variant": "native_bounded_gba_v8",
+  "kind": "direct opt-in edits of guarded fork sources (no AST-derived variant file); hash-pin updates of the held chain",
+  "sources": {
+    "native/estimator/track_frontend.py": {
+      "before_sha256": "91e9d124eb2019d17a9ce6b30ef82de020dbb0b107ec46253bbe4d0f5ad70df9",
+      "after_sha256": "e5470197699b8ed00d6944718a691a991417fc83fe333c14e46d886f7ec612ba",
+      "section": "local_sources",
+      "pin_only": false
+    },
+    "native/activebench_worker.py": {
+      "before_sha256": "edf5fdc5f5c3e5e945191587cd204d5ef332bc3ca9c186bf8ab152ae202be139",
+      "after_sha256": "25fcba53e99cc7a76e04bdd35be9e58d28af518945ea97f233cac4cd2510c4e3",
+      "section": "held_sources",
+      "pin_only": false
+    },
+    "native/activebench_joint_state.py": {
+      "before_sha256": "4f34187dbad18027f2e9e4b1e740e5956fb93d31ec2595c624f986dde015809e",
+      "after_sha256": "d4ffa1df4f1ad90a779dbdc4f94539ec2759dae90632ff4353938a2c35d39af6",
+      "section": "held_sources",
+      "pin_only": false
+    },
+    "native/activebench_inertial_worker.py": {
+      "before_sha256": "56f9a06f7667f903cf811ea9969143719c2d51cc812885ee58e6d26ec299d37f",
+      "after_sha256": "ab9f198faa4568edf16efff90c287702e9cdd6150fcc35c20c16d9228750ecf9",
+      "section": "held_sources",
+      "pin_only": true
+    },
+    "native/activebench_terminal_worker.py": {
+      "before_sha256": "c179fe99d4046e5bd2c99035088c716c08ed9be3e0546d41a615c7b984a02fb9",
+      "after_sha256": "7bfe8f982343e64fda1e3d44eca67db019e7d194442cd3d956635c5624466a19",
+      "section": "held_sources",
+      "pin_only": true
+    }
+  },
+  "functions": {
+    "native/estimator/track_frontend.py": [
+      "init_gate_settings",
+      "initial_initialization_state",
+      "camera_centers",
+      "sim3_consistency",
+      "gravity_angle_deg",
+      "preint_window_residuals",
+      "snapshot_initializer_state",
+      "restore_initializer_state",
+      "init_gate_decision",
+      "InitializationJournal",
+      "init_row_text",
+      "TrackFrontend.__init__ (init_gate, init_journal, video.initialization)",
+      "TrackFrontend._initialization_state",
+      "TrackFrontend._initialization_deadline",
+      "TrackFrontend._begin_initialization_attempt",
+      "TrackFrontend._finish_initialization_attempt",
+      "TrackFrontend.__graph_update initial_inertial branch (attempt bookkeeping around the unchanged three stages; IMU_initialized commit moved into _finish_initialization_attempt)",
+      "TrackFrontend.__update (deadline check before the time trigger)"
+    ],
+    "native/activebench_worker.py": [
+      "initialization_metadata",
+      "publish_joint_completed metadata (initialization field)",
+      "snapshot (initialization field)"
+    ],
+    "native/activebench_joint_state.py": [
+      "validate_initialization",
+      "JointStatePublisher.publish (optional field validation)"
+    ],
+    "native/activebench_inertial_worker.py": [
+      "NATIVE_SOURCES hash pins only"
+    ],
+    "native/activebench_terminal_worker.py": [
+      "INERTIAL_SHA256 hash pin only"
+    ]
+  },
+  "config_keys": {
+    "Tracking.frontend.init_gate": {
+      "enabled": true,
+      "enforce": true,
+      "max_stage_log_ratio": 0.0953,
+      "max_window_residual": 0.03,
+      "max_window_residual_pre": null,
+      "max_chi2_ratio": 1.0,
+      "max_gravity_deg": 5.0,
+      "max_speed_m_s": 3.0,
+      "retry_min_s": 4.0,
+      "max_attempts": 3,
+      "deadline_s": null
+    }
+  },
+  "defaults_unchanged": "Key absent from the inherited fork configs: init_gate_settings returns None, no snapshot, check, journal row or re-arm runs and IMU_initialized is set exactly as before (tests/raum/test_init_gate.py). configs/working_native.yaml enables the gate with the PLAN defaults.",
+  "stock_native_changed": false,
+  "native_build": "none",
+  "journal": "<native output>/initialization-attempts.jsonl, schema initialization_attempt_v1 (one row per attempt and per deadline failure; [INIT] stdout rows); manifest metadata `initialization` {status, attempts, last_attempt, next_attempt_after_s}",
+  "validation": "CPU contracts (tests/raum/test_init_gate.py, 25 cases) and the ABI guard suites at pin time",
+  "license_provenance": "Original fork source and license notices retained; opt-in experimental variant",
+  "manifest_update": "pinned in the native manifest of sha256 c4403730f6d5633d799031620b1bd488c7eabedcd257805574bf5ce73a68fb4c",
+  "native_binaries_rebuilt": false,
+  "release_note": "Record of the sources as they were qualified. The released files of this fork differ from them in comments and documents only, so a sha256 listed here can differ from the released file of the same path."
+}

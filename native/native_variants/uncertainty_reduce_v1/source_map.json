@@ -1,0 +1,16 @@
+{
+  "variant": "uncertainty_reduce_v1",
+  "module": "raum_dynamics_reduce_v1",
+  "parents": {
+    "native/src/uncertainty_kernels.cu": "b317f6bfb53d6b1accbd8b1d7fb35142a9fd53ab263001d6f473b1a3c2fafefe",
+    "native/src/uncertainty.cpp": "6cf68247b5a331d5b5c79a15729398a06c71bd2a647318a4977e3db736178aa3"
+  },
+  "changes": [
+    "Retain upstream notices and all original uncertainty projection/prior/update kernels and checks.",
+    "Retain original atomic linear kernel as step_atomic and isolated diagnostic control.",
+    "step computes per-pixel chain derivative once and performs block-per-frame-channel FP32 hierarchical sum.",
+    "Add checked isolated linear_gradient_test supporting nonidentity kx; expose separately named module.",
+    "Keep linear.mean(0), both uncertainty evaluations, original weight-decay update and return tensors."
+  ],
+  "build_status": "Not built by implementation owner; parent must record fresh source/binary manifest and compile logs."
+}

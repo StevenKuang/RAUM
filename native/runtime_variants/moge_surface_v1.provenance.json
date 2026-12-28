@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "variant": "moge_surface_v1",
+  "python_source_variant": "native_moge_surface_v12",
+  "inherits_python_source_variant": "native_seed_support_v11",
+  "kind": "direct opt-in edits of guarded fork sources (no AST-derived variant file)",
+  "sources": {
+    "native/estimator/estimator.py": {
+      "before_sha256": "a23e74dfd2fa8e294e9327471af4a3ccd87b861962134fd2e0dbb422d9088a00",
+      "after_sha256": "c46627308bd873140b1f110f8f1f4e51e9c10623c75d995589609055ae741df1",
+      "section": "local_sources",
+      "pin_only": false
+    },
+    "native/estimator/depth_video.py": {
+      "before_sha256": "b5c206d9e8ac0dda2bab3d3c364f1a64ce16e4dd18950d0a40f57ace6db66659",
+      "after_sha256": "d4ab90cc33e6ac4b89ce1f888c7b96e8a6621f16457e51f00d0c46cad5d87190",
+      "section": "local_sources",
+      "pin_only": false
+    },
+    "native/estimator/factor_graph.py": {
+      "before_sha256": "10f884dcc4ecf17cde6f93701121d3be0a616cdce6e8c83f12cbcf4a17019812",
+      "after_sha256": "75c05e05a5493908624fe74c7af0e8d9c530c06f4a6a931f17481286b5c0dd6b",
+      "section": "local_sources",
+      "pin_only": false
+    }
+  },
+  "manifest_update": "pinned in the native manifest of sha256 c9c5d490e347605f74706188beffd5b506a2f95bb771474061a12b2a3748f068",
+  "native_binaries_rebuilt": false,
+  "release_note": "Record of the sources as they were qualified. The released files of this fork differ from them in comments and documents only, so a sha256 listed here can differ from the released file of the same path."
+}

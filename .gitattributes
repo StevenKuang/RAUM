@@ -1,0 +1,3 @@
+native/thirdparty/** linguist-vendored
+third_party/** linguist-vendored
+docker/methods/raum/locks/** linguist-generated

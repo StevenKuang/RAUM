@@ -1,0 +1,14 @@
+{
+  "variant": "stats_readback_v1",
+  "parent": "native/estimator/dynamics.py",
+  "parent_sha256": "1d4f373d3fc3f91b10ec07101130cbfe1dd1a681b53b6cff5df5816d5bd013c5",
+  "changes": [
+    "Explicit subclass in both arms binds unchanged stock native provider without mutating stock objects.",
+    "Original arm retains full stock tail AST; candidate replaces finite check with packed readback and two stats expressions with returned floats.",
+    "Packed helper calls the actual authentic stock method global static_weight callable, preserving its binding.",
+    "All original finite and numeric reductions remain; four scalar results share one CPU readback before additional Python-tail commit.",
+    "Native theta mutation already happened and is never rolled back; finite failures preserve additional Python state commit behavior."
+  ],
+  "native_build": "none; authentic installed stock extension only",
+  "qualification": "CPU contracts only by implementation owner; parent owns isolated CUDA gate and any later replay."
+}

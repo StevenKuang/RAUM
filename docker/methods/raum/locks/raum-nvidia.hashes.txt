@@ -1,0 +1,8 @@
+# TensorRT 10.13.3.9 runtime libraries and cp312 bindings (pypi.nvidia.com; PyPI has only a stub sdist for _libs).
+# reference venv ~/.venvs/active-recon-ros312 (CPython 3.12.3), 163 venv-local distributions, queried 2026-11-07
+# pip install --no-deps --require-hashes --index-url https://pypi.nvidia.com -r <this file>
+
+tensorrt_cu12_bindings==10.13.3.9 \
+    --hash=sha256:193174cd0aa5ec7d63943d8d3f84ca9ec525477a9db3a9100bf2f77071b3fae8
+tensorrt_cu12_libs==10.13.3.9 \
+    --hash=sha256:bf2008eca911411aa93b852825ea992de33396451ea11713a6eb97c411d3b2e9

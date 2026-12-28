@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "variant": "proximity_cpu_v2",
+  "source": "native/runtime_variants/proximity_cpu_v2.py",
+  "source_sha256": "0194fe3c1a3a06a89bad3100016eaa160ea9cd0f3e0268858136db0fc45bd566",
+  "parent_variant": "native/runtime_variants/proximity_cpu_v1.py",
+  "parent_variant_sha256": "d0e1a22249b0db18b01c0ff49c704cef13c68b3a959ef0d30611298744f5b8bd",
+  "stock_source": "native/estimator/factor_graph.py",
+  "stock_source_sha256": "bac2ba5aa626f5bfb631e25b900eafa2a3a663a09736ab3ac34b8e22d12947af",
+  "native_build": "none",
+  "only_semantic_change": "if ix.numel()==0: return original es before reading d/ii/jj",
+  "other_changes": "Explicit v2 compile label/source receipt; no other fastpaths"
+}

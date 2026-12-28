@@ -1,0 +1,22 @@
+# BA stages from the upstream paper's online evaluation (arXiv v2, Sec. 9).
+# Retains the iPhone calibration and native estimator dynamic suppression extension.
+inherit_from: config/iphone_dynamic.yaml
+mono_model: moge2  # the Omnidata prior of the upstream configuration is not part of this release
+Tracking:
+  frontend:
+    first_pure_tracking: false
+    first_pure_tracking_after_imu: false
+  pgba:
+    active: true
+    pgba_thresh: 22.0
+  backend:
+    final_ba: false
+    final_ba_inertial: false
+Mapping:
+  final_frames: keyframes
+  final_refinement: false
+  final_reseed_ratio: 0
+LivePreview:
+  enabled: true
+  map_hz: 2
+  defer_mapping_until_imu: false

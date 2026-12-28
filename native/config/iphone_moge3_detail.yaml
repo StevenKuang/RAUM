@@ -1,0 +1,8 @@
+# Optional post-scan detail refinement. Online settings match the parent.
+# Validated with 5000 final iterations; CLI --final-iterations overrides this.
+inherit_from: config/iphone_moge3_dynamic.yaml
+Mapping:
+  final_reseed_ratio: 0.5
+  final_reseed_consistency: true
+opt_params:
+  position_lr_max_steps: 5000

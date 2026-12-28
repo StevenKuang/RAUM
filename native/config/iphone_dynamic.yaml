@@ -1,0 +1,22 @@
+inherit_from: config/iphone.yaml
+
+# Match the validated synchronous mapping path for the first phone MVP.
+Training:
+  parallel: false
+
+Dynamics:
+  enabled: true
+  iterations: 1
+  gamma_data: 0.1
+  gamma_prior: 0.05
+  lr: 0.1
+  weight_decay: 0.002
+  tracking_offset: 35.0
+  mapping_offset: 30.0
+  seed_threshold: 0.5
+  feature_cache_size: 40
+  max_update_frames: 40
+
+# Short MVP budget; not the paper's 26000-step final optimization budget.
+opt_params:
+  position_lr_max_steps: 1000

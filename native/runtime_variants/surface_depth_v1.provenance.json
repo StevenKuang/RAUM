@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "variant": "surface_depth_v1",
+  "python_source_variant": "native_surface_depth_v16",
+  "inherits_python_source_variant": "native_module_names_v15",
+  "kind": "direct opt-in edits of guarded fork sources (no AST-derived variant file); held hash chain re-pinned",
+  "sources": {
+    "native/estimator/depth_video.py": {
+      "before_sha256": "e7d9a55c62f8c763c1c00a83542ecd2e40226497fe97893cce4b1baeca21d8c0",
+      "after_sha256": "fbb75e1dfd10b3e44c0d07b43d0e22b2d3f469577b170ce52056f4b5cb26aced",
+      "section": "local_sources",
+      "pin_only": false
+    },
+    "native/estimator/estimator.py": {
+      "before_sha256": "c08c506a86755d53e23511ac2d7ae72b0bcee04aea34d246d993311fc53b61b7",
+      "after_sha256": "f2731b749d1ba925a5a9ba4cbeaa1526f0b55d8ced9086b9471be7a817660090",
+      "section": "local_sources",
+      "pin_only": false
+    },
+    "native/native_joint_state.py": {
+      "before_sha256": "d4ffa1df4f1ad90a779dbdc4f94539ec2759dae90632ff4353938a2c35d39af6",
+      "after_sha256": "888744f4ea4618a4c21726af84aca4aa944777506db7545652624b577d3f57b5",
+      "section": "held_sources",
+      "pin_only": false
+    },
+    "native/native_worker.py": {
+      "before_sha256": "16b500373f7284d7de59f653d1fecbd72f067afdb93ad05e4edb58aa7838bd65",
+      "after_sha256": "49279e0cc78a601d03a22b2bd941eefe1d580186e3a19b11f0aa0916429cf807",
+      "section": "held_sources",
+      "pin_only": false
+    },
+    "native/native_inertial_worker.py": {
+      "before_sha256": "d09df98bc5b73ff9f4d255439ec91243a43123f01667a5e42eef364c8a0a54c0",
+      "after_sha256": "92accc13608ff92ac1c9bc5913c05b2b472f50612149445ae80196439a047980",
+      "section": "held_sources",
+      "pin_only": true
+    },
+    "native/native_terminal_worker.py": {
+      "before_sha256": "81510d30bc372a3276bbd558ac51d1fee536aab4055ef5f4d9d8ca44f39c35a0",
+      "after_sha256": "336fe980a24c143254c187aefc08e84808b1a7a6006f171765e0edf323933971",
+      "section": "held_sources",
+      "pin_only": true
+    }
+  },
+  "manifest_update": "pinned in the native manifest of sha256 1b55661a478127d0f9c61cf187c69e66bb2e0d1b07e61a2a4d1f64779bcfa187",
+  "native_binaries_rebuilt": false,
+  "release_note": "Record of the sources as they were qualified. The released files of this fork differ from them in comments and documents only, so a sha256 listed here can differ from the released file of the same path."
+}

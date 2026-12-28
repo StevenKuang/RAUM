@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "variant": "proximity_cpu_v1",
+  "source": "native/runtime_variants/proximity_cpu_v1.py",
+  "source_sha256": "d0e1a22249b0db18b01c0ff49c704cef13c68b3a959ef0d30611298744f5b8bd",
+  "parent_source": "native/estimator/factor_graph.py",
+  "parent_source_sha256": "bac2ba5aa626f5bfb631e25b900eafa2a3a663a09736ab3ac34b8e22d12947af",
+  "stock_native_changed": false,
+  "native_build": "none",
+  "algorithm_change": "Only greedy placement and private CPU scratch; GPU preparation/final graph calls preserved",
+  "license_provenance": "Original fork source and license notices retained; additive explicit experimental variant"
+}
